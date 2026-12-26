@@ -46,3 +46,24 @@ summary{font-size:16px}
 .community-kick{--community-accent:#53fc18}
 @media (min-width: 920px){.community-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:919px){.community-kick{grid-column:1/-1}}
+
+/* Creator-specific portrait, no changes to the existing homepage layout. */
+.hero-art.hero-kick{background:radial-gradient(ellipse at 75% 20%,#224c0b 0%,#10250b 31%,#050805 70%);overflow:hidden;isolation:isolate}
+.hero-art.hero-kick::before{content:'';position:absolute;inset:0;z-index:0;opacity:.28;background:repeating-linear-gradient(0deg,transparent 0 5px,#53fc1811 6px 7px),linear-gradient(110deg,#53fc1800 60%,#53fc1814 60% 61%,transparent 61%)}
+.hero-art.hero-kick:after{z-index:2;background:linear-gradient(180deg,#03060360 0%,transparent 30% 71%,#040803c0 100%);pointer-events:none}
+.hero-art.hero-kick>img{filter:none;object-fit:contain;object-position:bottom;z-index:1;height:91%;top:auto;bottom:0}
+.hero-kick .art-grid{z-index:0;opacity:.6}
+.kick-wordmark{position:absolute;z-index:0;top:18%;left:6%;font:800 clamp(90px,12vw,175px)/.75 var(--heading);letter-spacing:-.075em;color:#53fc18;text-shadow:7px -4px 0 #53fc1855,-9px 5px 0 #53fc1844;transform:scaleX(1.15);opacity:.8;pointer-events:none}
+.kick-glitch{position:absolute;z-index:0;inset:0;background:linear-gradient(90deg,transparent 0 14%,#53fc1830 14% 28%,transparent 28% 86%,#53fc1822 86%),repeating-linear-gradient(0deg,transparent 0 57px,#53fc1838 58px 60px,transparent 61px 96px);clip-path:polygon(0 12%,68% 12%,68% 17%,100% 17%,100% 23%,20% 23%,20% 51%,0 51%)}
+.kick-watermark{position:absolute;z-index:5;bottom:62px;left:50%;transform:translateX(-50%);background:#050905e6;color:#88ff56;border:1px solid #53fc1860;border-radius:5px;padding:5px 12px;font:700 clamp(10px,1.2vw,14px)/1.5 var(--body);white-space:nowrap;letter-spacing:.03em}
+.hero-kick .art-bottom{z-index:4}
+.travel-placeholder{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:8px;background:radial-gradient(at 50% 30%,#28452b,#10190f 75%);color:#b7ff95}
+.travel-placeholder strong{font:700 clamp(35px,5vw,68px)/1 var(--heading)}
+.travel-placeholder span,.travel-placeholder small{font-size:11px;letter-spacing:1px}
+.spotify-tile{background:#102c1d;border:1px solid #1db95444}
+.spotify-tile img{width:34px;height:34px;filter:invert(76%) sepia(93%) saturate(600%) hue-rotate(81deg)}
+@media(min-width:1050px){.game-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+/* Keep the KICK wordmark readable above the avatar rather than behind its face. */
+.hero-art.hero-kick>img{height:78%;width:100%;bottom:0}
+.kick-wordmark{top:12.5%;left:50%;transform:translateX(-50%) scaleX(1.15);font-size:clamp(72px,8.3vw,116px);letter-spacing:.01em;white-space:nowrap;line-height:.85;text-shadow:5px -3px 0 #53fc1860,-6px 4px 0 #53fc1835}
+@media(max-width:650px){.kick-wordmark{font-size:clamp(76px,18vw,116px)}}

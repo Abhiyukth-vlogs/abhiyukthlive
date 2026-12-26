@@ -30,8 +30,8 @@
   const pages = [
     {title:'My little universe', text:'YouTube, Instagram, socials and all my links', target:'#links'},
     {title:'Stories & the creative lab', text:'Vlogs, travel, camera, setup and behind the scenes', target:'#stories'},
-    {title:'Press play', text:'Music, playlists and a starter mix', target:'#music'},
-    {title:'After hours', text:'Games, Detroit, God of War and GTA', target:'#games'},
+    {title:'Press play', text:'Music and Spotify picks', target:'#music'},
+    {title:'After hours', text:'Games, GTA, Ghost of Tsushima and Forza Horizon', target:'#games'},
     {title:'The Q&A', text:'About Abhiyukth, videos and collaborations', target:'#faq'},
     {title:'Let’s connect', text:'Contact, say hello and work together', target:'#connect'}
   ];
@@ -51,12 +51,12 @@
     kit() { show(heading('THE CREATOR KIT', 'Abhiyukth Vlogs.') + '<p>A quick introduction to the name behind the stories. Live public count estimates are shown in the Community section.</p><div class="kit-grid"><div><span>CREATOR</span>Abhiyukth</div><div><span>BRAND</span>Abhiyukth Vlogs</div><div><span>CONTENT</span>Vlogs, gaming & travel</div><div><span>CHANNEL METRICS</span>Live estimates above</div></div><button class="button button-green" id="download-kit">Download creator introduction</button><button class="button" data-modal="contact">Let’s connect</button>'); }
   };
   const stories = [
-    {image:'mountains.jpg',title:'A little further. A little freer.',category:'OUT & ABOUT',text:'A space for new places, open roads, and the moments that make a trip worth remembering.'},
-    {image:'camera.jpg',title:'Where the story starts.',category:'BEHIND THE LENS',text:'A look at the creative side: ideas, filming days, editing sessions, and everything that happens before the upload.'},
-    {image:'setup.jpg',title:'Just one more game.',category:'OFF DUTY',text:'The corner for gaming, a future setup tour, and a little downtime between stories.'},
-    {image:'road.jpg',title:'Good things take a detour.',category:'THE NEXT CHAPTER',text:'A place to share the next adventure, celebrate a milestone, or tell a story that deserves its own little space.'}
+    {image:'abhiyukth-vlogging.jpg',title:'Everyday stories.',category:'VLOGGING',text:'A little curiosity, a camera and the moments in between.'},
+    {image:'abhiyukth-gaming.jpg',title:'One more game.',category:'GAMING',text:'PS5 Malayalam gaming and live sessions.'},
+    {image:null,title:'Kashmir diaries.',category:'TRAVEL',text:'My Kashmir trip. Original journey photos will be added here.'},
+    {image:'komban-bus.jpg',title:'For the bus lovers.',category:'BUS CONTENT',text:'Kerala tourist buses, Komban Holidays and the community that loves them.'}
   ];
-  function showStory(index) { const story=stories[index]; if (!story) return; show(`<img class="dialog-image" src="assets/${story.image}" alt="${story.title}">` + heading(story.category, story.title) + `<p>${story.text}</p><p><strong>Preview story</strong> — this space is ready for Abhiyukth’s own photos, videos, and story.</p><button class="button button-green" data-social="youtube"><svg><use href="#i-youtube"/></svg>YouTube channel</button>`); }
+  function showStory(index) { const story=stories[index]; if (!story) return; show((story.image?'<img class="dialog-image" src="/assets/'+story.image+'" alt="'+story.title+'">':'') + heading(story.category,story.title) + '<p>'+story.text+'</p><button class="button button-green" data-social="youtube"><svg><use href="#i-youtube"/></svg>YouTube channel</button>'); }
   let toastTimer;
   function toast(message) { const element=document.getElementById('toast'); element.textContent=message; element.classList.add('visible'); clearTimeout(toastTimer); toastTimer=setTimeout(() => element.classList.remove('visible'),3000); }
   async function copySite() { const url=document.querySelector('link[rel="canonical"]').href; try { await navigator.clipboard.writeText(url); toast('Website link copied'); const button=document.getElementById('copy-site'); if(button) button.textContent='Website link copied'; } catch { show(heading('SHARE THE STORIES','Copy this link.') + `<p>Select and copy the website address below.</p><input class="search-input" value="${escapeHTML(url)}" readonly aria-label="Website URL">`); content.querySelector('input').select(); } }
@@ -75,7 +75,7 @@
   const countFormat = new Intl.NumberFormat('en-IN');
   const countNodes = {
     youtube: { value: document.getElementById('youtube-count'), status: document.getElementById('youtube-status'), path: '/youtube/channel/%40abhiyukthvlogs', label: 'YouTube subscribers' },
-    instagram: { value: document.getElementById('instagram-count'), status: document.getElementById('instagram-status'), path: '/instagram/user/_abhiyukth_vlogs/realtime', label: 'Instagram followers' }
+    instagram: { value: document.getElementById('instagram-count'), status: document.getElementById('instagram-status'), path: '/instagram/user/abhiyukth.vlogs/realtime', label: 'Instagram followers' }
   };
   let lastCountsUpdate = 0;
   async function refreshCount(platform) {
