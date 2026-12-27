@@ -67,3 +67,8 @@ summary{font-size:16px}
 .hero-art.hero-kick>img{height:78%;width:100%;bottom:0}
 .kick-wordmark{top:12.5%;left:50%;transform:translateX(-50%) scaleX(1.15);font-size:clamp(72px,8.3vw,116px);letter-spacing:.01em;white-space:nowrap;line-height:.85;text-shadow:5px -3px 0 #53fc1860,-6px 4px 0 #53fc1835}
 @media(max-width:650px){.kick-wordmark{font-size:clamp(76px,18vw,116px)}}
+
+/* After Hours — original publisher artwork, equal responsive 16:9 frames. */
+#games .game-image{aspect-ratio:16/9;background:var(--panel);}
+#games .game-image img{display:block;width:100%;height:100%;object-fit:contain;object-position:center;filter:none;}
+#games .game-card:hover img{transform:none;filter:none;}
